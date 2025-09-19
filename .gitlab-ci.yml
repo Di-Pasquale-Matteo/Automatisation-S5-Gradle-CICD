@@ -34,6 +34,7 @@ build:
 
 put-cache:
   stage: put-cache
+  script: echo "je met dans le cache"
   cache:
     key: "$CACHE_TEST"
     paths:
@@ -41,6 +42,7 @@ put-cache:
 
 get-cache:
   stage: get-cache
+  script: echo "je met dans le cache"
   cache:
     key: "$CACHE_TEST"
 
