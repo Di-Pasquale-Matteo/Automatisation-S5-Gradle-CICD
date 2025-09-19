@@ -11,6 +11,13 @@
 # https://github.com/gradle/gradle
 image: gradle:8.4.0-alpine
 
+stages:
+  - build
+  - put-cache
+  - get-cache
+  - test
+  - deploy
+
 before_script:
   - GRADLE_USER_HOME="$(pwd)/.gradle"
   - export GRADLE_USER_HOME
@@ -24,6 +31,18 @@ build:
     paths:
       - build
       - .gradle
+
+put-cache:
+  stage: put-cache
+  cache:
+    key: "$CACHE_TEST"
+    paths:
+      - app/src/main/java
+
+get-cache:
+  stage: get-cache
+  cache:
+    key: "$CACHE_TEST"
 
 test:
   stage: test
