@@ -39,12 +39,14 @@ put-cache:
     key: "$CACHE_TEST"
     paths:
       - app/src/main/java
+    policy: push
 
 get-cache:
   stage: get-cache
-  script: echo "je met dans le cache"
+  script: echo "je prend dans le cache"
   cache:
     key: "$CACHE_TEST"
+    policy: pull
 
 test:
   stage: test
